@@ -1,250 +1,154 @@
-/* =========================================
-   Clean URL Parameters (Remove Tracking Links)
-   ========================================= */
-// Wait for the window to load so we don't interfere with analytic tools like Meta Pixel
-window.addEventListener('load', () => {
-    if (window.history && window.history.replaceState && window.location.search) {
-        const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
-        window.history.replaceState({}, document.title, cleanUrl);
-    }
+const header = document.querySelector("header");
+const menu = header.querySelector("button");
+const nav = header.querySelector("nav");
+const links = [...nav.querySelectorAll("a")];
+const sections = [...document.querySelectorAll("main > section")];
+
+function toggleMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  nav.classList.toggle("open", open);
+}
+
+menu.addEventListener("click", () => toggleMenu(!nav.classList.contains("open")));
+document.addEventListener("click", (event) => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+header.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) toggleMenu(false);
+});
+window.matchMedia("(max-width:760px)").addEventListener("change", () => toggleMenu(false));
+
+function openLinkedService() {
+  const service = document.getElementById(location.hash.slice(1));
+  if (service?.matches("#services details")) service.open = true;
+}
+window.addEventListener("hashchange", openLinkedService);
+openLinkedService();
+
+function updateHeader() {
+  header.classList.toggle("scrolled", window.scrollY > 5);
+  const active = sections.findLast(
+    (section) => section.getBoundingClientRect().top <= header.offsetHeight + 80,
+  );
+  for (const link of links) {
+    if (link.hash === "#" + active?.id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+window.addEventListener("scroll", updateHeader, { passive: true });
+window.addEventListener("resize", updateHeader);
+updateHeader();
+
+const form = document.querySelector("form");
+for (const link of document.querySelectorAll("[data-service]")) {
+  link.addEventListener("click", () => {
+    form.elements.service.value = link.dataset.service;
+  });
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const message = [
+    "Hi Adarsh, I’m " + data.get("name").trim() + ".",
+    data.get("service") === "Not sure yet"
+      ? "Could you help me choose a service?"
+      : "I’d like to discuss " + data.get("service") + ".",
+    data.get("text").trim(),
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const target = new URL(form.action);
+  target.searchParams.set("text", message);
+  window.location.assign(target);
 });
 
-/* =========================================
-   Scroll Reveal Animation
-   ========================================= */
-document.addEventListener('DOMContentLoaded', () => {
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // Intersection Observer for scroll animations
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15 // trigger when 15% visible
-    };
+// Track the stationary wrapper so the card's movement doesn't move its hit area.
+for (const plan of document.querySelectorAll(".plan")) {
+  function resetCard() {
+    plan.classList.remove("tracking", "pressed");
+    plan.style.removeProperty("--rx");
+    plan.style.removeProperty("--ry");
+  }
 
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                observer.unobserve(entry.target); // play once
-            }
-        });
-    }, observerOptions);
+  plan.addEventListener("pointermove", (event) => {
+    if (reducedMotion.matches || event.pointerType !== "mouse") return;
+    const bounds = plan.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    plan.style.setProperty("--rx", `${-6 * y}deg`);
+    plan.style.setProperty("--ry", `${8 * x}deg`);
+    plan.classList.add("tracking");
+  });
 
-    // Apply observer to all reveal elements
-    const revealElements = document.querySelectorAll('.reveal');
-    revealElements.forEach(el => observer.observe(el));
+  plan.addEventListener("pointerdown", () => plan.classList.add("pressed"));
+  plan.addEventListener("pointerup", () => plan.classList.remove("pressed"));
+  plan.addEventListener("pointerleave", resetCard);
+  plan.addEventListener("pointercancel", resetCard);
+  reducedMotion.addEventListener("change", resetCard);
+}
 
+async function rollPrice(price) {
+  if (reducedMotion.matches || !price.animate) return;
 
-    /* =========================================
-       Sticky Navbar Scrolled State
-       ========================================= */
-    const navbar = document.querySelector('.navbar');
+  // Keep the real price accessible while a decorative copy rolls into place.
+  const value = document.createElement("span");
+  value.textContent = price.textContent;
+  value.style.opacity = "0";
+  const roll = document.createElement("span");
+  roll.className = "price-roll";
+  roll.setAttribute("aria-hidden", "true");
+  const animations = [];
+  const delay = parseFloat(getComputedStyle(price).getPropertyValue("--plan-delay")) || 0;
+  price.replaceChildren(value, roll);
 
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+  for (const character of value.textContent) {
+    if (!/\d/.test(character)) {
+      roll.append(character);
+      continue;
+    }
+    const column = document.createElement("span");
+    const digit = document.createElement("span");
+    const end = Number(character);
+    // Size each column to its final digit so the price doesn't shift at the end.
+    column.dataset.final = character;
+    digit.textContent = Array.from({ length: end + 1 }, (_, i) => i).join("\n");
+    column.append(digit);
+    roll.append(column);
+    animations.push(digit.animate(
+      [{ transform: "translateY(0)" }, { transform: `translateY(-${end * 100}%)` }],
+      { duration: 720, delay: delay + animations.length * 55, easing: "cubic-bezier(.2,.65,.25,1)", fill: "both" },
+    ));
+  }
+
+  const finish = () => animations.forEach(animation => animation.finish());
+  reducedMotion.addEventListener("change", finish);
+  await Promise.allSettled(animations.map(animation => animation.finished));
+  reducedMotion.removeEventListener("change", finish);
+  price.textContent = value.textContent;
+}
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          if (entry.target.matches(".price")) rollPrice(entry.target);
+          else entry.target.classList.add("reveal");
+          observer.unobserve(entry.target);
         }
-    });
-
-    /* =========================================
-       Smooth Scrolling for Anchor Links
-       ========================================= */
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                // Offset for fixed header
-                const headerOffset = 80;
-                const elementPosition = targetElement.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: "smooth"
-                });
-            }
-        });
-    });
-
-    /* =========================================
-       Subtle Parallax for Hero Background Glows
-       ========================================= */
-    const hero = document.querySelector('.hero');
-    const glows = document.querySelectorAll('.glow');
-
-    if (hero) {
-        window.addEventListener('scroll', () => {
-            const scrollVal = window.scrollY;
-            if (scrollVal < window.innerHeight) {
-                glows[0].style.transform = `translateY(${scrollVal * 0.4}px)`;
-                if (glows[1]) {
-                    glows[1].style.transform = `translateY(${scrollVal * -0.2}px)`;
-                }
-            }
-        });
-    }
-    /* =========================================
-       WhatsApp Contact Form Integration
-       ========================================= */
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault(); // Prevent actual form submission to server
-
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
-
-            // Change button state for feedback
-            const submitBtn = document.getElementById('sendMessageBtn');
-            const originalText = submitBtn.innerText;
-            submitBtn.innerText = "Opening WhatsApp...";
-            submitBtn.style.opacity = "0.7";
-            submitBtn.disabled = true;
-
-            const whatsappMessage = `Hi Adarsh, my name is ${name} (${email}). I have a project inquiry: ${message}`;
-            const encodedMessage = encodeURIComponent(whatsappMessage);
-            const whatsappURL = `https://wa.me/919747818567?text=${encodedMessage}`;
-
-            // Small delay for visual feedback before redirecting
-            setTimeout(() => {
-                window.location.href = whatsappURL;
-
-                // Reset button after a while in case they come back
-                setTimeout(() => {
-                    submitBtn.innerText = originalText;
-                    submitBtn.style.opacity = "1";
-                    submitBtn.disabled = false;
-                }, 2000);
-            }, 500);
-        });
-    }
-
-    /* =========================================
-       Custom Cursor
-       ========================================= */
-    const cursorDot = document.querySelector('.cursor-dot');
-    const cursorOutline = document.querySelector('.cursor-outline');
-    
-    // Check if cursor elements exist
-    if (cursorDot && cursorOutline && window.matchMedia("(pointer: fine)").matches) {
-        let mouseX = 0, mouseY = 0;
-        let outlineX = 0, outlineY = 0;
-
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            
-            // Dot follows instantly
-            cursorDot.style.left = `${mouseX}px`;
-            cursorDot.style.top = `${mouseY}px`;
-        });
-
-        // Loop for outline (smooth trailing effect)
-        const animateCursor = () => {
-            let distX = mouseX - outlineX;
-            let distY = mouseY - outlineY;
-            
-            outlineX += distX * 0.15;
-            outlineY += distY * 0.15;
-            
-            cursorOutline.style.left = `${outlineX}px`;
-            cursorOutline.style.top = `${outlineY}px`;
-            
-            requestAnimationFrame(animateCursor);
-        };
-        animateCursor();
-
-        // Add hover effect to interactive elements
-        const iteractives = document.querySelectorAll('a, button, .service-card, .pricing-card, input, textarea');
-        iteractives.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                document.body.classList.add('cursor-hover');
-            });
-            el.addEventListener('mouseleave', () => {
-                document.body.classList.remove('cursor-hover');
-            });
-        });
-    }
-
-    /* =========================================
-       Typewriter Effect
-       ========================================= */
-    const typeWriterElement = document.querySelector('.typewriter-text');
-    if (typeWriterElement) {
-        const words = ['modern web solutions.', 'premium, scalable apps.', 'high-performance products.'];
-        let wait = 2000;
-        let wordIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-
-        const type = () => {
-            const current = wordIndex % words.length;
-            const fullTxt = words[current];
-
-            if (isDeleting) {
-                charIndex--;
-            } else {
-                charIndex++;
-            }
-
-            typeWriterElement.innerText = fullTxt.substring(0, charIndex);
-
-            let typeSpeed = 80;
-            if (isDeleting) typeSpeed /= 2;
-
-            if (!isDeleting && charIndex === fullTxt.length) {
-                typeSpeed = wait;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                wordIndex++;
-                typeSpeed = 400; // pause before typing next string
-            }
-
-            setTimeout(type, typeSpeed);
-        };
-        
-        // start after 1 sec
-        setTimeout(type, 1000);
-    }
-
-    /* =========================================
-       3D Tilt Effect on Cards
-       ========================================= */
-    const cards = document.querySelectorAll('.service-card, .pricing-card');
-    cards.forEach(card => {
-        card.addEventListener('mousemove', function(e) {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left; // x position within the element
-            const y = e.clientY - rect.top;  // y position within the element
-
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            // Calculate rotation (max rotation is 10deg)
-            const rotateX = ((y - centerY) / centerY) * -10;
-            const rotateY = ((x - centerX) / centerX) * 10;
-
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-            card.style.transition = 'none';
-        });
-
-        card.addEventListener('mouseleave', function() {
-            card.style.transform = '';
-            card.style.transition = 'all var(--transition-base)';
-        });
-        
-        card.addEventListener('mouseenter', function() {
-            // prevent jitter on enter
-            card.style.transition = 'none'; 
-        });
-    });
-
-});
+      }
+    },
+    { rootMargin: "0px 0px -30px" },
+  );
+  document.querySelectorAll(".section > :not(.plans), .plan, .price").forEach(element => observer.observe(element));
+}
