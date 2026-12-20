@@ -1,9 +1,9 @@
-Adarsh | Freelance Web Developer in Kerala
-Public website reference · 19 December 2026
+Adarsh | Freelance Web Developer in Kerala & Calicut
+Public website reference · 20 December 2026
 
 Suggested prompt for ChatGPT or Gemini
 
-Review the two pages listed in my sitemap for the search “freelance web developer in Kerala”. Check what a customer can verify about Adarsh, the four services, pricing and how to get a quote. Identify the five most useful changes for Google Search, ChatGPT Search and Gemini. Give the exact page URL, the evidence, suggested wording or technical fix and a way to check each result. Distinguish live observations from suggestions. If you cannot open a page or see an older price, use the dated text below and flag the discrepancy. I serve Kerala without naming a home city. Keep my existing design and do not invent projects, reviews, credentials, rankings or guarantees.
+Review the two pages listed in my sitemap for the searches “freelance web developer in Kerala” and “freelance web developer in Calicut”. Check what a customer can verify about Adarsh, the four services, pricing and how to get a quote. Identify the five most useful changes for Google Search, ChatGPT Search and Gemini. Give the exact page URL, the evidence, suggested wording or technical fix and a way to check each result. Distinguish live observations from suggestions. If you cannot open a page or see an older price, use the dated text below and flag the discrepancy. I serve Calicut (Kozhikode) and across Kerala without listing a street address. Keep my existing design and do not invent projects, reviews, credentials, rankings or guarantees.
 
 Website links and contact details
 
@@ -20,6 +20,7 @@ Contact — https://freelancewebdevelopersinkerala.live/#contact
 Website cost guide — https://freelancewebdevelopersinkerala.live/website-cost-in-kerala/
 Budget calculator — https://freelancewebdevelopersinkerala.live/website-cost-in-kerala/#budget
 Sitemap — https://freelancewebdevelopersinkerala.live/sitemap.xml
+AI summary — https://freelancewebdevelopersinkerala.live/llms.txt
 Crawler rules — https://freelancewebdevelopersinkerala.live/robots.txt
 Instagram — https://www.instagram.com/adarsh_web/
 WhatsApp — https://wa.me/919747818567
@@ -29,19 +30,19 @@ Sitemap XML
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://freelancewebdevelopersinkerala.live/</loc></url>
-  <url><loc>https://freelancewebdevelopersinkerala.live/website-cost-in-kerala/</loc></url>
+  <url><loc>https://freelancewebdevelopersinkerala.live/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://freelancewebdevelopersinkerala.live/website-cost-in-kerala/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
 
 Homepage text
 https://freelancewebdevelopersinkerala.live/
 
 Freelance Web Developer in Kerala.
-I help you reach customers with dynamic websites, SEO, Google Business Profiles, and Meta Ads.
+I help businesses in Calicut (Kozhikode) and across Kerala reach customers with dynamic websites, SEO, Google Business Profiles, and Meta Ads.
 Services
 
 How I build your brand.
-I design and develop websites for businesses across Kerala. If you already have a site, I can improve how it works on phones, help you appear in Google Search and Maps, or run a campaign to bring in enquiries.
+I design and develop websites for businesses in Calicut (Kozhikode) and across Kerala. If you already have a site, I can improve how it works on phones, help you appear in Google Search and Maps, or run a campaign to bring in enquiries.
 
 Website Development
 A homestay might need room photos, directions and a WhatsApp enquiry button. A clinic might need separate pages for each treatment. I plan your pages around how customers choose your business, then build and test them on phones and desktops.
@@ -50,14 +51,14 @@ Google Business Profile
 I create or update your profile on Google Search and Maps and guide you through verification. I check your hours, map pin and phone number so customers can find you and call straight from Google.
 
 SEO
-I find the words your customers type into Google, then build your page titles and content around those searches. I also fix technical issues that keep search engines from finding your pages.
+I find the words your customers type into Google, then build your page titles and content around those searches—including local searches in Calicut (Kozhikode) and across Kerala. I also fix technical issues that keep search engines from finding your pages.
 
 Meta Ads
 I run Facebook and Instagram ads for the people you want to reach. We agree on a budget and a goal, then I track which ads bring in calls, messages or bookings and adjust your campaign.
 About me
 
 I’m Adarsh.
-I’m a freelance web developer in Kerala. When you message me, you’re talking to the person who plans your website, writes the code and takes it live.
+I’m a freelance web developer in Kerala serving businesses in Calicut (Kozhikode) and across the state. When you message me, you’re talking to the person who plans your website, writes the code and takes it live.
 
 Define the goal
 We decide what customers should do on your site. I outline the work, cost and timeline before we start.
@@ -70,7 +71,7 @@ I test the site on phones and desktops, check that enquiries reach you and walk 
 Pricing
 
 Website pricing.
-Compare my one-time development fees below. For examples and a breakdown of ongoing expenses, see website costs in Kerala.
+Compare my one-time development fees for Calicut and Kerala businesses below. For examples and a breakdown of ongoing expenses, see website costs in Kerala.
 
 Landing Page
 ₹5,999
@@ -105,8 +106,11 @@ It depends on how many pages you need, whether your photos and text are ready, a
 Can you improve my existing website?
 Yes. Send me the link and tell me what isn’t working. I’ll review speed, mobile usability, search visibility and the steps it takes to contact you, then recommend what to fix first.
 
-Do you work across Kerala?
-Yes. We can plan your site and review it together online from anywhere in Kerala. Send me your current website or Google Maps listing so I can see how customers find you today.
+Do you work with businesses in Calicut (Kozhikode) and across Kerala?
+Yes. I work with businesses in Calicut (Kozhikode) and across Kerala—we can plan your site and review it together online from anywhere. Send me your current website or Google Maps listing so I can see how customers find you today.
+
+How do you help a Kerala or Calicut business rank on Google?
+I build fast, mobile-friendly pages around the searches your customers use, fix technical indexing issues, structure your page titles and metadata, and help set up or improve your Google Business Profile. No developer can guarantee first place on Google, so I focus on clear fundamentals that help real customers find and contact you.
 
 Can I book SEO or Meta Ads on their own?
 Yes. I can work with your existing website. Send me your link, goals and monthly budget, and I’ll recommend where to start.
@@ -116,13 +120,13 @@ Send your business name, location and a short description of what you offer. A l
 Contact
 
 Let’s talk.
-Call or message me about your business and the customers you want to reach. I’ll tell you where I’d start and what it costs.
+Serving Calicut (Kozhikode) and businesses across Kerala. Call or message me about what you offer and the customers you want to reach—I’ll tell you where I’d start and what it costs.
 
 Cost guide text
 https://freelancewebdevelopersinkerala.live/website-cost-in-kerala/
 
 What does a website cost in Kerala?
-I’m Adarsh, a freelance web developer in Kerala. My fee is ₹5,999 for a landing page, ₹19,999 for a business website with up to five pages, or ₹79,999 for a custom web app.
+I’m Adarsh, a freelance web developer in Kerala serving Calicut (Kozhikode) and businesses across the state. My fee is ₹5,999 for a landing page, ₹19,999 for a business website with up to five pages, or ₹79,999 for a custom web app.
 These are my development prices. Your total budget also depends on what you already own, what needs building and which services you renew each year.
 
 Which plan do you need?
