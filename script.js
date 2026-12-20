@@ -152,3 +152,71 @@ if ("IntersectionObserver" in window) {
   );
   document.querySelectorAll(".section > :not(.plans), .plan, .price").forEach(element => observer.observe(element));
 }
+
+function setupFlight(flight) {
+  const route = flight.querySelector("#route");
+  const trace = flight.querySelector("#trace use");
+  const plane = flight.querySelector(".plane");
+  const length = route.getTotalLength();
+  let frame;
+
+  function restoreArtwork() {
+    plane.style.removeProperty("transform");
+    trace.removeAttribute("stroke-dasharray");
+  }
+
+  function fly(start) {
+    flight.classList.remove("waiting");
+    function advance(now) {
+      const time = (now - start) / 2600;
+      if (time >= 1) {
+        restoreArtwork();
+        flight.classList.add("arrived");
+        return;
+      }
+
+      // Cruise through the loop, then ease to a stop over the final quarter.
+      const progress = time < 0.75 ? time / 0.875 : 1 - (1 - time) ** 2 / 0.4375;
+      const distance = length * progress;
+      const point = route.getPointAtLength(distance);
+      const ahead = route.getPointAtLength(distance + 24);
+      const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x);
+      // Turn the wings edge-on at the top of the loop.
+      const fromLoop = (progress - 0.58) / 0.15;
+      const bank = Math.exp(-fromLoop * fromLoop);
+      const size = 0.53 + 0.47 * progress ** 5 - 0.23 * bank;
+
+      // The mask exposes the dashes up to the tail of the plane.
+      trace.setAttribute("stroke-dasharray", `${distance} ${length}`);
+      plane.style.transform = `translate(${point.x}px, ${point.y}px) rotate(${angle}rad) scale(${size}, ${size * (1 - bank * 0.45)})`;
+      frame = requestAnimationFrame(advance);
+    }
+    advance(start);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    const entry = entries.at(-1);
+    if (!entry.isIntersecting) {
+      cancelAnimationFrame(frame);
+      flight.classList.remove("arrived");
+      flight.classList.add("waiting");
+    } else if (entry.intersectionRatio >= 0.4 && flight.classList.contains("waiting")) {
+      frame = requestAnimationFrame(fly);
+    }
+  }, { threshold: [0, 0.4] });
+
+  function updateFlight() {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    restoreArtwork();
+    flight.classList.remove("arrived");
+    flight.classList.toggle("waiting", !reducedMotion.matches);
+    if (!reducedMotion.matches) observer.observe(flight);
+  }
+
+  reducedMotion.addEventListener("change", updateFlight);
+  updateFlight();
+}
+
+const flight = document.querySelector(".flight");
+if (flight && "IntersectionObserver" in window) setupFlight(flight);

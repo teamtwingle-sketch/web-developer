@@ -355,10 +355,52 @@
       <div class="wrap section split">
         <div>
           <p class="label">Contact</p>
-          <h2>Let’s talk<span>.</span></h2>
+          <h2>Let’s talk<span>.</span>
+            <svg viewBox="0 0 200 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+              <path pathLength="1" d="M3 15Q83 -2 196 6Q110 6 72 17"/>
+            </svg>
+          </h2>
           <p class="body-copy">Call or message me about your business and the customers you want to reach. I’ll tell you where I’d start and what it costs.</p>
           <a class="phone" href="tel:+919747818567">+91 97478 18567</a>
           <a class="instagram" aria-label="Instagram @adarsh_web" href="https://www.instagram.com/adarsh_web/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>@adarsh_web</a>
+          <svg class="flight" viewBox="0 0 520 180" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="-60" x2="390">
+                <stop stop-color="#34d399" stop-opacity="0"/>
+                <stop offset="1" stop-color="#86f7cf"/>
+              </linearGradient>
+              <linearGradient id="wing" x2="85%" y2="55%">
+                <stop stop-color="#ecfff7"/>
+                <stop offset="1" stop-color="#51e7ae"/>
+              </linearGradient>
+              <radialGradient id="glow">
+                <stop stop-color="#10e8a0" stop-opacity=".24"/>
+                <stop offset="1" stop-color="#059669" stop-opacity="0"/>
+              </radialGradient>
+              <path id="route" d="M-90 97C40 48 81 188 206 140C300 104 253 30 207 71C158 115 258 178 406 85"/>
+              <mask id="trace" x="-100" y="0" width="540" height="180" maskUnits="userSpaceOnUse">
+                <use href="#route" stroke="white" stroke-width="6" fill="none"/>
+              </mask>
+              <path id="glint" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/>
+            </defs>
+            <use href="#route" mask="url(#trace)" stroke="url(#trail)" stroke-width="2.5" stroke-dasharray="6 10" stroke-linecap="round" fill="none"/>
+            <g class="plane" transform="translate(406 85) rotate(-32)">
+              <circle cx="30" r="180" fill="url(#glow)"/>
+              <g class="wings" stroke-linejoin="round">
+                <path fill="#05815e" d="M0-11 122 0-18 24Z"/>
+                <path fill="#0cbc86" d="M-18 24 4 6 122 0Z"/>
+                <path fill="url(#wing)" d="M-17-63 122 0 0-11Z"/>
+                <path fill="#17be87" d="M0-11 122 0 4 6Z"/>
+                <path fill="url(#wing)" stroke="#acffde" d="M4 6 122 0-3 55Z"/>
+                <path fill="none" stroke="#f2fff9" stroke-width="1.6" d="M-17-63 122 0 4 6"/>
+              </g>
+            </g>
+            <g class="glints" fill="#92ffda">
+              <g transform="translate(332 65)"><use href="#glint"/></g>
+              <g transform="translate(497 111) scale(.72)"><use href="#glint"/></g>
+              <g transform="translate(138 93) scale(.55)"><use href="#glint"/></g>
+            </g>
+          </svg>
         </div>
         <form action="https://wa.me/919747818567" method="get">
           <label for="name">Your name</label>
