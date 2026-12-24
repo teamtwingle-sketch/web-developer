@@ -168,7 +168,7 @@ function setupFlight(flight) {
   function fly(start) {
     flight.classList.remove("waiting");
     function advance(now) {
-      const time = (now - start) / 2200;
+      const time = (now - start) / 2000;
       if (time >= 1) {
         restoreArtwork();
         flight.classList.add("arrived");
